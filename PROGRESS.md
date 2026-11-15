@@ -1197,3 +1197,10 @@ lib/core/design/widgets/akshaya_search_field.dart; lib/features/pantry/{domain/i
 
 #### Follow-up: search keyboard root cause (found from the screen recording)
 `_EdgeBody` gives `ScrollEdgeEffect` `barHeight = MediaQuery.paddingOf(context).bottom`, which is 0 while the keyboard is open. `ScrollEdgeEffect` then returned the bare child instead of its Stack, which re-parented the whole tab tree: every screen was rebuilt from scratch (rows replayed their entrance animation, the dimming in the video) and the focused field was destroyed, so the keyboard closed ~0.4 s after opening. Fix: `ScrollEdgeEffect` now always builds the same Stack (child at the same position); only the fade and blur overlays are conditional. Regression test in `scroll_edge_effect_test.dart` (child state survives bar height 0 and kind changes). The search-field focus code from the earlier fix stays as a harmless safeguard.
+
+## 1.0.11: header fits the wordmark (CI pending, waiting for device check)
+
+Symptom: on the Home tab the three header icons (History, Guide, Mic) pushed the "Akshaya Patra" wordmark into an ellipsis ("Akshaya Pat...").
+Fix: header icon buttons are 40 dp wide (new token `AppSizes.headerActionWidth`, height stays 48) and the header's right padding is 4 dp instead of 16 dp, so the icons sit further right and the title gets about 32 dp more room.
+Files: `lib/core/design/tokens/layout_tokens.dart`, `lib/core/design/widgets/header_action.dart`, `lib/core/design/widgets/akshaya_header.dart`, `pubspec.yaml` (1.0.11+12).
+Check on device: Home shows the full "Akshaya Patra" with all three icons; other tabs' headers (Pantry, Shopping, Recipes, Settings) look right too; try font scale 130% (the title may still ellipsise at very large sizes).

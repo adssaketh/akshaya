@@ -36,6 +36,10 @@ abstract final class AppSizes {
   /// Minimum interactive target (one-handed use, large touch targets).
   static const double touchTarget = 48;
 
+  /// Width of a header icon button (icon + default padding). Narrower than
+  /// [touchTarget] so three actions still leave room for the brand wordmark.
+  static const double headerActionWidth = 40;
+
   static const double iconXs = 12;
   static const double iconSm = 18;
   static const double iconMd = 20;

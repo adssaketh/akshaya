@@ -24,7 +24,7 @@ class HeaderAction extends StatelessWidget {
       onPressed: onPressed,
       iconSize: AppSizes.iconLg,
       constraints: const BoxConstraints(
-        minWidth: AppSizes.touchTarget,
+        minWidth: AppSizes.headerActionWidth,
         minHeight: AppSizes.touchTarget,
       ),
       icon: Icon(icon),

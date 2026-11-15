@@ -14,9 +14,11 @@ class AkshayaHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.lg,
-        vertical: AppSpacing.sm,
+      padding: const EdgeInsets.only(
+        left: AppSpacing.lg,
+        right: AppSpacing.xs,
+        top: AppSpacing.sm,
+        bottom: AppSpacing.sm,
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: AppSizes.touchTarget),
